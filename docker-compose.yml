@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://neondb_owner:npg_s6jvGt2ABUcE@db:5432/neondb
+      - API_PORT=8000
+      - CORS_ORIGINS=http://localhost:3000
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=neondb
+      - POSTGRES_USER=neondb_owner
+      - POSTGRES_PASSWORD=npg_s6jvGt2ABUcE
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
